@@ -1,39 +1,41 @@
 # Duality — Connect the Dots
 
-A two-player hidden-picture game where every truth shared by one partner and guessed right by the other connects a glowing constellation dot—revealing a full-color hidden illustration when complete.
+A two-player hidden-picture game where every truth shared by one partner and guessed correctly by the other connects a glowing constellation dot, gradually revealing a beautiful hidden illustration.
 
 ## Features
-- **Two-Phase Duality Loop**:
-  1. **Answer Secretly**: Player 1 answers curated (or custom) personal questions—each answer seals one star node.
-  2. **Guess & Connect**: Player 2 guesses Player 1's choices; each match draws an animated line connecting the next dot.
-  3. **Grand Reveal**: Completing the constellation unlocks the full hidden illustration, Duality Sync %, rank, and an answer recap + downloadable SVG keepsake.
-- **6 Hidden Picture Designs** (+ **Mystery Mode** to hide design names):
-  - Origami Fox
-  - Duality Heart
-  - Midnight Sailboat
-  - Cosmic Butterfly
-  - Starbound Rocket
-  - Starlight Lantern
-- **3 Difficulty Levels**:
-  - **Easy (8 Dots)**: Lighthearted prompts, 3 choices, in-place retries, and 1 hint.
-  - **Medium (12 Dots)**: Thoughtful prompts, 4 choices, 1 hint, and a Second Chance redemption round.
-  - **Hard (16 Dots)**: Deep prompts, 5 choices, no hints, hidden dot numbers, and a redemption round.
-- **Two Play Modes**:
-  - **Pass & Play**: Single device with a privacy handoff screen (works offline even by opening `index.html` directly).
-  - **Two Devices (Live Room)**: Sync across two browsers/devices on the same network using a 4-letter Room Code via `server.py`.
 
-## Quick Start
+### 1. Two-Phase Duality Experience
 
-### Option 1: Pass & Play (Zero Setup)
-Open `index.html` in any modern web browser.
+- **Answer Secretly:** Player 1 answers curated or custom personal questions. Each answer seals a constellation dot.
+- **Guess & Connect:** Player 2 tries to guess Player 1's answers. Every correct guess connects the next dot with an animated line.
+- **Grand Reveal:** Completing the constellation reveals the full hidden illustration, Duality Sync percentage, rank, answer recap, and a downloadable SVG keepsake.
 
-### Option 2: Local Server (Enables Two-Device Live Rooms)
-```bash
-python server.py
-```
-Then open `http://localhost:8000` in your browser.
+### 2. Six Hidden Picture Designs
 
-## Run Tests
-```bash
-python -m unittest discover -s tests -v
-```
+Choose from six unique constellation artworks, or enable Mystery Mode to hide the design names.
+
+- Origami Fox
+- Duality Heart
+- Midnight Sailboat
+- Cosmic Butterfly
+- Starbound Rocket
+- Starlight Lantern
+
+### 3. Three Difficulty Levels
+
+- **Easy — 8 Dots:** Lighthearted questions, 3 choices, retries, and 1 hint.
+- **Medium — 12 Dots:** Thoughtful questions, 4 choices, 1 hint, and a Second Chance round.
+- **Hard — 16 Dots:** Deep questions, 5 choices, no hints, hidden dot numbers, and a redemption round.
+
+### 4. Two Ways to Play
+
+- **Pass & Play:** Two players take turns on the same device with a privacy handoff screen.
+- **Two Devices:** Two players can participate from separate devices using a four-letter room code.
+
+## Play Duality
+
+**Live Game:** https://duality-connect-the-dots.vercel.app/
+
+---
+
+*Two players. One constellation. Every connection reveals something.*
