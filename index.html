@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duality — Connect the Dots</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand" role="banner">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="dot-p1"></span>
+        <span class="brand-line"></span>
+        <span class="dot-p2"></span>
+      </div>
+      <div>
+        <h1 class="brand-title">DUALITY</h1>
+        <p class="brand-subtitle">Connect the Dots</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="room-status-pill" class="pill pill-subtle hidden" title="Live Room Status"></span>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Sound On/Off">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button id="btn-how-to" class="btn-ghost btn-sm" type="button">How to Play</button>
+      <button id="btn-restart-top" class="btn-ghost btn-sm hidden" type="button">New Game</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: SETUP ==================== -->
+    <section id="screen-setup" class="screen active" aria-label="Game Setup">
+      <div class="hero-banner">
+        <span class="eyebrow">Two-Player Hidden Picture Game</span>
+        <h2>Every truth you share draws a line.<br /><span class="gradient-text">Every correct guess reveals the art.</span></h2>
+        <p class="hero-desc">
+          One partner secretly answers questions about themselves. The other guesses their answers to connect the constellation dots and uncover the hidden picture.
+        </p>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Left column: Players, Mode & Difficulty -->
+        <div class="card setup-card">
+          <h3 class="card-title">1. Players &amp; Mode</h3>
+
+          <div class="player-inputs">
+            <div class="field">
+              <label for="input-p1-name">
+                <span class="badge-dot p1"></span> Answerer (Player 1)
+              </label>
+              <input id="input-p1-name" type="text" maxlength="20" placeholder="Player 1" value="Player 1" />
+            </div>
+            <div class="field">
+              <label for="input-p2-name">
+                <span class="badge-dot p2"></span> Guesser (Player 2)
+              </label>
+              <input id="input-p2-name" type="text" maxlength="20" placeholder="Player 2" value="Player 2" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Play Mode</label>
+            <div class="segmented" id="mode-selector" role="radiogroup" aria-label="Play Mode">
+              <button type="button" class="seg-btn active" data-mode="pass-and-play">
+                <strong>Pass &amp; Play</strong>
+                <span>One device, privacy curtain</span>
+              </button>
+              <button type="button" class="seg-btn" data-mode="live-room">
+                <strong>Two Devices</strong>
+                <span>Sync via room code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Room panel (shown only when Two Devices is selected) -->
+          <div id="live-room-panel" class="live-room-panel hidden">
+            <div id="live-room-server-warning" class="alert-box hidden">
+              <strong>Local server required for Two Devices:</strong> Run <code>python server.py</code> and open <code>http://localhost:8000</code>, or switch back to <strong>Pass &amp; Play</strong>.
+            </div>
+            <div class="room-actions">
+              <button id="btn-create-room" type="button" class="btn-secondary btn-sm">Host New Room</button>
+              <div class="join-room-row">
+                <input id="input-room-code" type="text" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" />
+                <button id="btn-join-room" type="button" class="btn-primary btn-sm">Join as Guesser</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="card-title mt-lg">2. Difficulty Level</h3>
+          <div class="difficulty-grid" id="difficulty-selector" role="radiogroup" aria-label="Difficulty Level">
+            <button type="button" class="diff-card active" data-diff="easy">
+              <div class="diff-head">
+                <span class="diff-name">Easy</span>
+                <span class="diff-dots">8 Dots</span>
+              </div>
+              <p>Lighthearted prompts, 3 choices, retries &amp; 1 hint.</p>
+            </button>
+            <button type="button" class="diff-card" data-diff="medium">
+              <div class="diff-head">
+                <span class="diff-name">Medium</span>
+                <span class="diff-dots">12 Dots</span>
+              </div>
+              <p>Thoughtful questions, 4 choices, 1 hint &amp; second chance.</p>
+            </button>
+            <button type="button" class="diff-card" data-diff="hard">
+              <div class="diff-head">
+                <span class="diff-name">Hard</span>
+                <span class="diff-dots">16 Dots</span>
+              </div>
+              <p>Deep questions, 4–5 choices, no hints, redemption round.</p>
+            </button>
+          </div>
+
+          <div class="field mt-md">
+            <label for="select-pack">Question Vibe</label>
+            <select id="select-pack">
+              <option value="all">Balanced Mix (Fun + Lifestyle + Deep)</option>
+              <option value="fun">Playful &amp; Quirky</option>
+              <option value="lifestyle">Everyday Habits &amp; Favorites</option>
+              <option value="deep">Values &amp; Hypotheticals</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right column: Hidden Picture Design Picker -->
+        <div class="card setup-card">
+          <div class="card-header-row">
+            <h3 class="card-title">3. Hidden Picture Design</h3>
+            <label class="toggle-inline" title="Hide design names while playing for extra surprise">
+              <input type="checkbox" id="toggle-mystery-preview" />
+              <span>Mystery Mode</span>
+            </label>
+          </div>
+          <p class="muted-text mb-md">Choose a constellation artwork to unlock—or let fate pick a surprise picture.</p>
+
+          <div id="design-grid" class="design-grid" role="radiogroup" aria-label="Hidden Picture Design"></div>
+
+          <div class="setup-footer">
+            <button id="btn-random-design" type="button" class="btn-ghost">🎲 Surprise Design</button>
+            <button id="btn-start-game" type="button" class="btn-primary btn-lg">
+              Start Answering →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: ANSWER PHASE (PLAYER 1) ==================== -->
+    <section id="screen-answer" class="screen" aria-label="Player 1 Answer Phase">
+      <div class="phase-header">
+        <div class="phase-badge p1">
+          <span class="badge-dot p1"></span>
+          <span><strong id="ans-p1-label">Player 1</strong>'s Turn — Answer Secretly</span>
+        </div>
+        <div class="progress-wrap">
+          <span id="ans-progress-text" class="progress-label">Question 1 of 8</span>
+          <div class="progress-bar"><div id="ans-progress-fill" class="progress-fill p1"></div></div>
+        </div>
+      </div>
+
+      <div class="answer-layout">
+        <div class="card question-card">
+          <div class="q-meta">
+            <span id="ans-q-category" class="pill pill-p1">Fun</span>
+            <span id="ans-q-dot-tag" class="pill pill-subtle">Unlocks Dot #1</span>
+          </div>
+
+          <h2 id="ans-q-prompt" class="q-prompt">Question prompt appears here</h2>
+          <p class="q-sub">Pick the answer that best describes <strong>you</strong>. Don't let <span id="ans-p2-label">Player 2</span> peek!</p>
+
+          <div id="ans-options" class="options-list"></div>
+
+          <div class="q-actions-row">
+            <button id="btn-swap-question" type="button" class="btn-ghost btn-sm">↻ Different Question</button>
+            <button id="btn-open-custom" type="button" class="btn-ghost btn-sm">✎ Write Custom Question</button>
+          </div>
+        </div>
+
+        <aside class="card side-preview-card">
+          <h4 class="side-title">Constellation Preview</h4>
+          <p class="muted-text small">Each answer seals one star node for <span id="ans-p2-side">Player 2</span> to connect.</p>
+          <div id="ans-mini-canvas" class="mini-canvas-wrap"></div>
+          <div class="side-stats">
+            <div><span class="stat-label">Difficulty</span><strong id="ans-diff-label">Easy</strong></div>
+            <div><span class="stat-label">Target Dots</span><strong id="ans-total-dots">8</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: PRIVACY HANDOFF / LIVE WAITING ==================== -->
+    <section id="screen-handoff" class="screen" aria-label="Device Handoff">
+      <div class="card handoff-card">
+        <div class="handoff-icon" aria-hidden="true">🔒✨</div>
+        <h2 id="handoff-title">Answers Locked In!</h2>
+        <p id="handoff-desc" class="handoff-desc">
+          Pass the device to <strong id="handoff-p2-name">Player 2</strong>. Keep those answers secret—it's time to connect the dots!
+        </p>
+
+        <div id="handoff-room-box" class="room-share-box hidden">
+          <p class="muted-text small">Share this Room Code with your partner on their device:</p>
+          <div class="room-code-display" id="handoff-room-code">----</div>
+          <p class="muted-text small" id="handoff-live-status">Waiting for partner to connect and start guessing...</p>
+        </div>
+
+        <div id="handoff-pass-actions" class="handoff-actions">
+          <button id="btn-begin-guessing" type="button" class="btn-primary btn-lg">
+            I'm <span id="btn-p2-name">Player 2</span> — Start Guessing →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: GUESS & CONNECT PHASE (PLAYER 2) ==================== -->
+    <section id="screen-guess" class="screen" aria-label="Player 2 Guess and Connect Phase">
+      <div class="phase-header">
+        <div class="phase-badge p2">
+          <span class="badge-dot p2"></span>
+          <span><strong id="guess-p2-label">Player 2</strong>'s Turn — Connect the Dots</span>
+        </div>
+        <div class="guess-hud">
+          <span class="hud-pill" id="guess-streak-pill">🔥 Streak: 0</span>
+          <span class="hud-pill" id="guess-dots-pill">✨ 0 / 8 Dots</span>
+          <span class="hud-pill hidden" id="guess-redemption-pill">⚡ Redemption Round</span>
+        </div>
+      </div>
+
+      <div class="play-grid">
+        <!-- Interactive Connect-the-Dots Canvas -->
+        <div class="card canvas-card">
+          <div class="canvas-topbar">
+            <span id="canvas-design-label" class="canvas-title">Hidden Constellation</span>
+            <span id="canvas-next-dot-label" class="pill pill-p2">Next: Dot #1</span>
+          </div>
+          <div id="main-canvas-container" class="main-canvas-wrap"></div>
+          <p class="canvas-caption" id="canvas-caption">Guess correctly to draw the next glowing line!</p>
+        </div>
+
+        <!-- Question Guessing Panel -->
+        <div class="card question-card">
+          <div class="q-meta">
+            <span id="guess-q-category" class="pill pill-p2">Fun</span>
+            <span id="guess-q-number" class="pill pill-subtle">Question 1 of 8</span>
+          </div>
+
+          <h2 id="guess-q-prompt" class="q-prompt">Question prompt</h2>
+          <p class="q-sub">What did <strong id="guess-p1-ref">Player 1</strong> choose?</p>
+
+          <div id="guess-options" class="options-list"></div>
+
+          <div id="guess-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div class="q-actions-row">
+            <button id="btn-use-hint" type="button" class="btn-secondary btn-sm">
+              💡 Hint (<span id="hint-count">1</span> left)
+            </button>
+            <button id="btn-next-question" type="button" class="btn-primary hidden">
+              Next Dot →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: FINAL REVEAL ==================== -->
+    <section id="screen-reveal" class="screen" aria-label="Picture Reveal">
+      <div class="reveal-grid">
+        <div class="card reveal-art-card">
+          <div class="reveal-header">
+            <span class="eyebrow">Picture Complete!</span>
+            <h2 id="reveal-title" class="reveal-title">Design Title</h2>
+            <p id="reveal-subtitle" class="muted-text"></p>
+          </div>
+
+          <div id="reveal-canvas-container" class="main-canvas-wrap reveal-canvas-wrap"></div>
+
+          <div class="reveal-toggles">
+            <button id="btn-toggle-art-mode" type="button" class="btn-ghost btn-sm">✨ View Dot Lines Only</button>
+            <button id="btn-download-svg" type="button" class="btn-ghost btn-sm">⬇ Save Keepsake</button>
+          </div>
+        </div>
+
+        <div class="card reveal-summary-card">
+          <div class="sync-ring-box">
+            <div class="sync-score" id="reveal-accuracy">100%</div>
+            <div>
+              <div class="sync-rank" id="reveal-rank">Twin Stars</div>
+              <p class="muted-text small" id="reveal-summary-line">8 of 8 first-try matches</p>
+            </div>
+          </div>
+
+          <div class="stats-trio">
+            <div class="stat-box">
+              <span>Difficulty</span>
+              <strong id="reveal-diff">Easy</strong>
+            </div>
+            <div class="stat-box">
+              <span>Dots Connected</span>
+              <strong id="reveal-dots">8 / 8</strong>
+            </div>
+            <div class="stat-box">
+              <span>Best Streak</span>
+              <strong id="reveal-streak">8</strong>
+            </div>
+          </div>
+
+          <h4 class="recap-heading">Answer Recap</h4>
+          <div id="reveal-recap-list" class="recap-list"></div>
+
+          <div class="reveal-actions">
+            <button id="btn-swap-roles" type="button" class="btn-primary">
+              ⇄ Swap Roles &amp; Play Again
+            </button>
+            <button id="btn-new-setup" type="button" class="btn-secondary">
+              Choose New Picture
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Question Modal -->
+  <div id="modal-custom-q" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-custom-title">
+    <div class="card modal-card">
+      <div class="card-header-row">
+        <h3 id="modal-custom-title">Write a Custom Question</h3>
+        <button id="btn-close-custom" type="button" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="field">
+        <label for="custom-q-text">Your Question</label>
+        <input id="custom-q-text" type="text" maxlength="120" placeholder="e.g., What's my go-to late-night snack?" />
+      </div>
+      <div class="field">
+        <label>Answer Choices (fill 3 or 4)</label>
+        <div class="custom-choices-grid">
+          <input id="custom-opt-0" type="text" maxlength="45" placeholder="Choice 1 (required)" />
+          <input id="custom-opt-1" type="text" maxlength="45" placeholder="Choice 2 (required)" />
+          <input id="custom-opt-2" type="text" maxlength="45" placeholder="Choice 3 (required)" />
+          <input id="custom-opt-3" type="text" maxlength="45" placeholder="Choice 4 (optional)" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancel-custom" type="button" class="btn-ghost">Cancel</button>
+        <button id="btn-save-custom" type="button" class="btn-primary">Use This Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="modal-how-to" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-howto-title">
+    <div class="card modal-card">
+      <div class="card-header-row">
+        <h3 id="modal-howto-title">How to Play Duality</h3>
+        <button id="btn-close-howto" type="button" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <ol class="howto-list">
+        <li><strong>Pick Your Challenge:</strong> Choose player names, difficulty (8, 12, or 16 dots), and a hidden picture design (or Mystery Mode!).</li>
+        <li><strong>Answer Secretly:</strong> Player 1 answers personal questions—each answer locks in one star dot on the canvas.</li>
+        <li><strong>Guess &amp; Connect:</strong> Player 2 tries to guess Player 1's exact choices. Every correct guess illuminates a glowing line connecting the next dot!</li>
+        <li><strong>Reveal the Picture:</strong> Connect every dot to unlock the full hidden illustration and your Duality Sync Score.</li>
+      </ol>
+      <div class="modal-actions">
+        <button id="btn-ok-howto" type="button" class="btn-primary">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="src/data/questions.js"></script>
+  <script defer src="src/data/designs.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/canvas.js"></script>
+  <script defer src="src/app.js"></script>
+</body>
+</html>
